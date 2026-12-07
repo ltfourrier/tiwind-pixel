@@ -1,0 +1,81 @@
+/* Button component, per the Penpot "Button" variant component (file "Components", page "Buttons").
+   All design values come from the tokens layer. Penpot's stroke is inner, so the CSS
+   padding is the standard padding minus the border width — the border therefore grows
+   inward and the outer size stays identical in every state (see selected/focused below). */
+.twpx-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--control-height);
+    padding: calc(var(--control-padding-y) - var(--border-width))
+        calc(var(--control-padding-x) - var(--border-width));
+    border: var(--border-width) solid var(--color-primary-fg);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-enabled-input);
+    color: var(--color-primary-fg);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-sm);
+    letter-spacing: 0;
+    text-decoration: none;
+}
+
+/* Variant=Default states (label stays PrimaryForeground) */
+.twpx-btn:hover {
+    border-color: var(--color-primary-accent);
+}
+
+.twpx-btn:active {
+    background-color: var(--color-secondary-bg);
+    border-color: var(--color-primary-fg);
+}
+
+/* Selected (aria-pressed) and keyboard focus (tab navigation) show the same strong
+   accent border instead of the browser default outline. Padding shrinks by the extra
+   1px of border, so the outer size never changes. */
+.twpx-btn[aria-pressed="true"],
+.twpx-btn:focus-visible {
+    outline: none;
+    border-width: var(--border-width-strong);
+    border-color: var(--color-primary-accent);
+    padding: calc(var(--control-padding-y) - var(--border-width-strong))
+        calc(var(--control-padding-x) - var(--border-width-strong));
+}
+
+.twpx-btn:disabled {
+    background-color: var(--color-disabled-input);
+    border-color: var(--color-primary-fg);
+}
+
+/* Variant=Primary (label is EnabledInputBackground) */
+.twpx-btn--primary {
+    background-color: var(--color-primary-accent);
+    border-color: var(--color-primary-fg);
+    color: var(--color-enabled-input);
+}
+
+.twpx-btn--primary:hover {
+    border-color: var(--color-secondary-accent);
+}
+
+.twpx-btn--primary:active {
+    background-color: var(--color-primary-fg);
+    border-color: var(--color-primary-fg);
+}
+
+.twpx-btn--primary[aria-pressed="true"],
+.twpx-btn--primary:focus-visible {
+    outline: none;
+    border-width: var(--border-width-strong);
+    border-color: var(--color-secondary-accent);
+    padding: calc(var(--control-padding-y) - var(--border-width-strong))
+        calc(var(--control-padding-x) - var(--border-width-strong));
+}
+
+.twpx-btn--primary:disabled {
+    background-color: var(--color-disabled-input);
+    border-color: var(--color-primary-fg);
+    color: var(--color-primary-fg);
+}

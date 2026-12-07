@@ -1,0 +1,38 @@
+@layer tokens {
+    :root {
+        /* Colors */
+        --color-primary-bg: #dcdcdc;
+        --color-primary-fg: #000000;
+        --color-primary-accent: #0055a4;
+
+        --color-secondary-bg: #bcbbb9;
+        --color-secondary-fg: #000000;
+        --color-secondary-accent: #3377b6;
+
+        --color-enabled-input: #f8f8f8;
+        --color-disabled-input: #b0b0b0;
+
+        --color-muted-fg: #616161;
+        --color-error: #a3000b;
+
+        /* Border - standard stroke weights and control corner radius
+           (the design uses 1px strokes, 2px for emphasis, 2px radii) */
+        --border-width: 1px;
+        --border-width-strong: 2px;
+        --radius-sm: 2px;
+
+        /* Control geometry - standard control height and inner padding.
+           Padding values include the border, so:
+           CSS padding = standard padding − border width. */
+        --control-height: 24px;
+        --control-padding-x: 8px;
+        --control-padding-y: 5px;
+
+        /* Typography - base family and the small/label text style
+           (line-height is a multiplier: 1.1667 × 12px ~= 14px) */
+        --font-family-base: "Inter", sans-serif;
+        --font-size-sm: 12px;
+        --font-weight-regular: 400;
+        --line-height-sm: 1.1667;
+    }
+}

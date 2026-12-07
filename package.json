@@ -1,0 +1,17 @@
+{
+  "name": "tiwind-pixel",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Meta-package for the Tiwind Pixel workspace",
+  "keywords": [],
+  "author": "Laurent T. Fourrier <laurent@ltfourrier.net>",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.18.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.18.0"
+}

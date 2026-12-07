@@ -1,0 +1,36 @@
+{
+  "name": "@tiwind/pixel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The main package of the Tiwind Pixel components and design system",
+  "main": "index.js",
+  "keywords": [],
+  "author": "Laurent T. Fourrier <laurent@ltfourrier.net>",
+  "license": "ISC",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": ">=19",
+    "react-dom": ">=19",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2"
+  }
+}
