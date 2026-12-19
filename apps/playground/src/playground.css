@@ -1,0 +1,161 @@
+/* Layout of the playground itself. Components bring their own styles from @tiwind/pixel. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.pg-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.pg-shell__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.pg-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--space-16) var(--space-24) var(--space-24);
+}
+
+/* A screen: its title, space-16, then sections space-24 apart. */
+.pg-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 880px;
+}
+.pg-screen > p {
+  margin: 0;
+}
+.pg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.pg-section > p {
+  margin: 0;
+}
+.pg-muted {
+  color: var(--MutedForeground);
+}
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.pg-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.pg-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Component pages: each example in a framed specimen. */
+.pg-specimen {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-default) solid var(--PrimaryForeground);
+  border-radius: var(--radius-control);
+}
+.pg-specimen__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--control-height);
+  padding: 0 var(--space-8);
+  background: var(--SecondaryBackground);
+  border-bottom: var(--border-default) solid var(--PrimaryForeground);
+}
+.pg-specimen__stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  background: var(--PrimaryBackground);
+}
+.pg-specimen__stage--bare {
+  padding: 0;
+  overflow: hidden;
+}
+.pg-specimen__code {
+  margin: 0;
+  padding: var(--space-8);
+  overflow-x: auto;
+  background: var(--EnabledInputBackground);
+  border-top: var(--border-default) solid var(--PrimaryForeground);
+  white-space: pre;
+}
+
+/* Token pages */
+.pg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-8);
+}
+.pg-swatch {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-default) solid var(--PrimaryForeground);
+  border-radius: var(--radius-control);
+  background: var(--EnabledInputBackground);
+  overflow: hidden;
+}
+.pg-swatch__color {
+  height: 48px;
+  border-bottom: var(--border-default) solid var(--PrimaryForeground);
+}
+.pg-swatch__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+}
+.pg-space {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.pg-space__bar {
+  height: var(--space-8);
+  background: var(--PrimaryAccentColor);
+}
+
+/* A small demo app frame inside a specimen (AppBar, Sidebar). */
+.pg-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 320px;
+  background: var(--PrimaryBackground);
+}
+.pg-frame__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.pg-frame__content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-16);
+}
+
+/* Example-app screens: the demo notice above the screen itself. */
+.pg-example {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 880px;
+}

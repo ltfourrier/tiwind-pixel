@@ -1,0 +1,124 @@
+/* Field: label above, hint and error below. */
+.tp-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--PrimaryForeground);
+}
+.tp-field__label {
+  display: block;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+.tp-field__hint {
+  margin: var(--space-4) 0 0;
+  color: var(--MutedForeground);
+}
+.tp-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  color: var(--ErrorColor);
+}
+.tp-field__error:empty {
+  display: block;
+  margin: 0;
+}
+.tp-field__error .tp-icon {
+  margin-top: -1px;
+}
+.tp-field > .tp-input:not(.tp-date) {
+  width: 100%;
+}
+.tp-field > .tp-checkbox {
+  align-self: flex-start;
+}
+.tp-checkgroup__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Checkbox: 16px box, 1px tick, label beside it. */
+.tp-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-height);
+  color: var(--PrimaryForeground);
+  cursor: default;
+}
+.tp-checkbox__input {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0;
+  opacity: 0;
+}
+.tp-checkbox__box {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--EnabledInputBackground);
+  border: var(--border-default) solid var(--PrimaryForeground);
+  border-radius: var(--radius-control);
+  pointer-events: none;
+}
+.tp-checkbox__tick {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  display: none;
+}
+.tp-checkbox__tick path {
+  fill: none;
+  stroke: var(--EnabledInputBackground);
+  stroke-width: 1;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.tp-checkbox__input:checked + .tp-checkbox__box {
+  background: var(--PrimaryAccentColor);
+}
+.tp-checkbox__input:checked + .tp-checkbox__box .tp-checkbox__tick {
+  display: block;
+}
+.tp-checkbox__input:disabled + .tp-checkbox__box {
+  background: var(--DisabledInputBackground);
+}
+.tp-checkbox__input:disabled + .tp-checkbox__box .tp-checkbox__tick path {
+  stroke: var(--PrimaryForeground);
+}
+.tp-checkbox__input[aria-invalid="true"] + .tp-checkbox__box {
+  border-color: var(--ErrorColor);
+}
+.tp-checkbox__input:focus-visible + .tp-checkbox__box,
+.tp-checkbox.is-selected .tp-checkbox__box {
+  outline: var(--border-selected) solid var(--SecondaryAccentColor);
+  outline-offset: 1px;
+}
+
+/* Form: fields space-16 apart, buttons at the end. */
+.tp-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  margin: 0;
+}
+.tp-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}

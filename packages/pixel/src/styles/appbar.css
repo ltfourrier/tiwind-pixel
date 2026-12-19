@@ -1,0 +1,21 @@
+/* AppBar */
+.tp-appbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--bar-height);
+  padding: 0 var(--space-5) 0 var(--space-8);
+  color: var(--PrimaryForeground);
+  background: var(--SecondaryBackground);
+}
+.tp-appbar__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-appbar__search {
+  margin-left: auto;
+  flex: none;
+}

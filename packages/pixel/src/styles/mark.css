@@ -1,0 +1,49 @@
+/* Logo, TiBox and Icon. */
+.tp-logo {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+.tp-logo__ink {
+  fill: var(--PrimaryForeground);
+}
+.tp-logo__accent {
+  fill: var(--PrimaryAccentColor);
+}
+
+.tp-icon {
+  display: block;
+  flex: none;
+}
+.tp-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.tp-tibox {
+  position: relative;
+  display: block;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  outline: none;
+  cursor: default;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tp-tibox::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-8));
+}
+.tp-tibox:focus-visible {
+  outline: var(--border-selected) solid var(--SecondaryAccentColor);
+  outline-offset: 2px;
+}

@@ -1,0 +1,35 @@
+/*
+ * Tiwind Pixel design tokens, as CSS custom properties.
+ * Source of truth: src/tokens.json (synced from the Tiwind Pixel design system).
+ * test/tokens.test.ts fails if a value here drifts from that file.
+ */
+:root {
+  /* Color */
+  --PrimaryBackground: #dcdcdc;
+  --SecondaryBackground: #bcbbb9;
+  --PrimaryForeground: #000000;
+  --MutedForeground: #616161;
+  --PrimaryAccentColor: #0055a4;
+  --SecondaryAccentColor: #3377b6;
+  --EnabledInputBackground: #f8f8f8;
+  --DisabledInputBackground: #b0b0b0;
+  --ErrorColor: #a3000b;
+
+  /* Type */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Spacing and sizes */
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --control-height: 24px;
+  --bar-height: 32px;
+
+  /* Shape */
+  --radius-control: 2px;
+  --border-default: 1px;
+  --border-selected: 2px;
+}

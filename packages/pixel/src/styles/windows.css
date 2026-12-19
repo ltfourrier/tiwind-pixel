@@ -1,0 +1,137 @@
+/* Window: the title bar and body shared by Dialog and StandaloneLayout. */
+.tp-window {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--PrimaryForeground);
+  background: var(--EnabledInputBackground);
+  border: var(--border-default) solid var(--PrimaryForeground);
+  border-radius: var(--radius-control);
+}
+.tp-window__bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--bar-height);
+  padding: 0 var(--space-8);
+  background: var(--SecondaryBackground);
+}
+.tp-window__title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tp-window__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+}
+.tp-window__body > * {
+  margin: 0;
+}
+.tp-window__body ul {
+  padding-left: var(--space-16);
+}
+.tp-window__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: 0 var(--space-16) var(--space-16);
+}
+
+.tp-dialog {
+  width: 400px;
+  max-width: calc(100vw - 2 * var(--space-16));
+  max-height: calc(100vh - 2 * var(--space-16));
+}
+.tp-dialog:not([open]) {
+  display: none;
+}
+.tp-dialog:modal {
+  margin: auto;
+}
+.tp-dialog.is-inline {
+  position: static;
+  margin: 0;
+}
+.tp-dialog::backdrop {
+  background: rgba(220, 220, 220, 0.8);
+}
+@supports (background: color-mix(in srgb, red 80%, transparent)) {
+  .tp-dialog::backdrop {
+    background: color-mix(in srgb, var(--PrimaryBackground) 80%, transparent);
+  }
+}
+.tp-dialog .tp-window__body {
+  overflow-y: auto;
+}
+
+/* Notice */
+.tp-notice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  color: var(--PrimaryForeground);
+  background: var(--EnabledInputBackground);
+  border: var(--border-default) solid var(--PrimaryForeground);
+  border-radius: var(--radius-control);
+}
+.tp-notice__icon {
+  margin-top: 0;
+}
+.tp-notice--info .tp-notice__icon {
+  color: var(--PrimaryAccentColor);
+}
+.tp-notice--error {
+  border-color: var(--ErrorColor);
+}
+.tp-notice--error .tp-notice__icon {
+  color: var(--ErrorColor);
+}
+.tp-notice__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tp-notice__content > p {
+  margin: 0;
+}
+.tp-notice__action {
+  display: flex;
+  flex: none;
+  gap: var(--space-8);
+  margin: -4px 0;
+}
+
+/* StandaloneLayout */
+.tp-standalone {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  color: var(--PrimaryForeground);
+  background: var(--PrimaryBackground);
+}
+.tp-standalone__main {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh var(--space-16) var(--space-24);
+}
+.tp-standalone__window {
+  width: 320px;
+  max-width: 100%;
+}

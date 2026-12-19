@@ -1,0 +1,20 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Shared versions for every workspace package: bump them here, once.
+catalog:
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  typescript: ^7.0.2
+  vite: ^8.4.4
+  vitest: ^5.1.2
+
+minimumReleaseAgeExclude:
+  - vite@8.4.4
+
+permissions:
+  tsdown:
+    skills: false

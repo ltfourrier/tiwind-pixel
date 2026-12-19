@@ -1,0 +1,22 @@
+/*
+ * @tiwind/pixel stylesheet. Import it once at the root of the application:
+ *
+ *   import '@tiwind/pixel/styles.css';
+ *
+ * Everything sits in the `tiwind` cascade layer, so unlayered application CSS always wins.
+ */
+@layer tiwind.tokens, tiwind.base, tiwind.components, tiwind.motion;
+
+@import "./tokens.css" layer(tiwind.tokens);
+@import "./type.css" layer(tiwind.base);
+@import "./mark.css" layer(tiwind.components);
+@import "./controls.css" layer(tiwind.components);
+@import "./appbar.css" layer(tiwind.components);
+@import "./sidebar.css" layer(tiwind.components);
+@import "./progress.css" layer(tiwind.components);
+@import "./forms.css" layer(tiwind.components);
+@import "./data.css" layer(tiwind.components);
+@import "./windows.css" layer(tiwind.components);
+@import "./text.css" layer(tiwind.components);
+@import "./search.css" layer(tiwind.components);
+@import "./motion.css" layer(tiwind.motion);

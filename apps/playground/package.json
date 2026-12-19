@@ -1,0 +1,27 @@
+{
+  "name": "@tiwind/playground",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Client-side app that demonstrates every @tiwind/pixel component in a typical Tiwind Pixel application.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@tiwind/pixel": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "^8.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

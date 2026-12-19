@@ -1,0 +1,23 @@
+{
+  "name": "tiwind-pixel",
+  "private": true,
+  "type": "module",
+  "description": "Tiwind Pixel: React components and playground for the Tiwind Pixel design system.",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tiwind/playground dev",
+    "build": "pnpm -r --filter './packages/*' --filter './apps/*' build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "typescript": "^7.0.2"
+  }
+}

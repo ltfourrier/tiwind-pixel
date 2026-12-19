@@ -1,0 +1,40 @@
+/* Headings, body text and links */
+.tp-heading {
+  margin: 0;
+  font-weight: 400;
+  color: var(--PrimaryForeground);
+}
+.tp-heading--2 {
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-default) solid var(--PrimaryForeground);
+}
+.tp-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--PrimaryAccentColor);
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tp-link:active {
+  color: var(--PrimaryForeground);
+}
+.tp-link:focus-visible {
+  outline: var(--border-selected) solid var(--SecondaryAccentColor);
+  outline-offset: 1px;
+}
+.tp-link:disabled {
+  color: var(--PrimaryForeground);
+  text-decoration: none;
+  cursor: default;
+}

@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: reduce) {
+  .tp-sidebar-shell,
+  .tp-sidebar__chevron {
+    transition: none;
+  }
+  .tp-search__panel {
+    animation: none;
+  }
+}

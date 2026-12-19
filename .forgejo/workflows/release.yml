@@ -1,0 +1,35 @@
+# Publishes @tiwind/pixel to this Forgejo instance's npm registry when a tag such as v0.1.0 is
+# pushed. Needs a PACKAGES_TOKEN secret (Forgejo reserves the FORGEJO_ prefix): an access token with the write:package scope.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: docker
+    container:
+      image: node:26-bookworm
+    env:
+      REGISTRY: ${{ github.server_url }}/api/packages/${{ github.repository_owner }}/npm/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: pnpm install --frozen-lockfile
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(node -p "require('./packages/pixel/package.json').version")"
+          if [ "v$version" != "${{ github.ref_name }}" ]; then
+            echo "Tag ${{ github.ref_name }} does not match @tiwind/pixel $version" >&2
+            exit 1
+          fi
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm build
+      - name: Publish
+        env:
+          TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+        run: |
+          registry_host="${REGISTRY#https://}"
+          printf '@tiwind:registry=%s\n//%s:_authToken=%s\n' "$REGISTRY" "$registry_host" "$TOKEN" > ~/.npmrc
+          pnpm --filter @tiwind/pixel publish --no-git-checks --access restricted

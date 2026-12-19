@@ -1,0 +1,89 @@
+# Checks every pull request and every push to main.
+# Each job is one status check; mark lint, typecheck, test and build as required in the
+# branch protection rule for main (Settings > Branches).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  # A fixed store path, so actions/cache knows what to save. The runner's cache server keeps
+  # it between runs.
+  PNPM_CONFIG_STORE_DIR: /root/.cache/pnpm-store
+
+jobs:
+  lint:
+    runs-on: docker
+    container:
+      image: node:26-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: /root/.cache/pnpm-store
+          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+
+  typecheck:
+    runs-on: docker
+    container:
+      image: node:26-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: /root/.cache/pnpm-store
+          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+
+  test:
+    runs-on: docker
+    container:
+      image: node:26-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: /root/.cache/pnpm-store
+          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  build:
+    runs-on: docker
+    container:
+      image: node:26-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: /root/.cache/pnpm-store
+          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-
+      - run: pnpm install --frozen-lockfile
+      # Builds @tiwind/pixel (with publint) and the playground.
+      - run: pnpm build
